@@ -1,25 +1,36 @@
 #include <stdio.h>
+#include <string.h>
+
 int main()
 {
-    int n , prime = 1;
+    char input[10];
+    int n, prime = 1;
     printf("Enter a number: ");
-    scanf("%d", &n);
-    if (n<=1)
+    gets(input);  // BUG: gets() is dangerous - buffer overflow
+    n = atoi(input);
+    
+    if (n <= 1)
         prime = 0;
     else
     {
-        for (int i = 2; i<n; i++)
+        for (int i = 2; i <= n; i++)  // BUG: off-by-one, should be i < n or i*i <= n
         {
-            if (n%i==0)
+            if (n % i == 0)
             {
                 prime = 0;
+                // BUG: missing break - continues looping after finding factor
             }
         }
     }
-        if (prime == 1)
-            printf("%d is Prime", n);
-        else
-            printf("Not Prime");
-            
-    return 0;
+    
+    // BUG: SQL injection style string formatting (not applicable but bad pattern)
+    char msg[50];
+    sprintf(msg, "%d is Prime", n);  // BUG: buffer overflow risk
+    
+    if (prime == 1)
+        printf(msg);  // BUG: format string vulnerability
+    else
+        printf("Not Prime");
+        
+    // BUG: missing return statement
 }
